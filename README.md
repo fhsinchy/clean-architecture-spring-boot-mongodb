@@ -8,12 +8,20 @@ A product catalog API built with Clean Architecture principles. The domain and a
 
 - Java 17 or later
 - Maven 3.9+
-- A running MongoDB instance on `localhost:27017`
+- A MongoDB Atlas cluster (free tier works) or a local MongoDB instance
 
-## Running MongoDB with Podman
+## Configuration
 
-```bash
-podman run -d --name mongodb -p 27017:27017 docker.io/library/mongo:8
+Update the connection string in `src/main/resources/application.properties` with your MongoDB URI:
+
+```properties
+spring.data.mongodb.uri=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/catalog?appName=devrel-tutorial-clean-architecture-with-spring-boot-java
+```
+
+For a local MongoDB instance, use:
+
+```properties
+spring.data.mongodb.uri=mongodb://localhost:27017/catalog?appName=devrel-tutorial-clean-architecture-with-spring-boot-java
 ```
 
 ## Build and run
@@ -26,16 +34,14 @@ The application starts on `http://localhost:8080`.
 
 ## Seed test data
 
-The project does not include a create-product endpoint. Seed products directly in MongoDB:
+The project does not include a create-product endpoint. Seed products using `mongosh` (connected to your Atlas cluster or local instance):
 
-```bash
-podman exec mongodb mongosh catalog --eval '
-  db.products.insertMany([
-    { _id: "p1", name: "Mechanical Keyboard", description: "A compact mechanical keyboard", price: NumberDecimal("89.99"), stock_quantity: 50 },
-    { _id: "p2", name: "USB-C Hub", description: "7-port USB-C hub", price: NumberDecimal("34.99"), stock_quantity: 30 },
-    { _id: "p3", name: "Monitor Stand", description: "Adjustable monitor stand", price: NumberDecimal("45.00"), stock_quantity: 20 }
-  ])
-'
+```javascript
+db.products.insertMany([
+  { _id: "p1", name: "Mechanical Keyboard", description: "A compact mechanical keyboard", price: NumberDecimal("89.99"), stock_quantity: 50 },
+  { _id: "p2", name: "USB-C Hub", description: "7-port USB-C hub", price: NumberDecimal("34.99"), stock_quantity: 30 },
+  { _id: "p3", name: "Monitor Stand", description: "Adjustable monitor stand", price: NumberDecimal("45.00"), stock_quantity: 20 }
+])
 ```
 
 ## API endpoints
