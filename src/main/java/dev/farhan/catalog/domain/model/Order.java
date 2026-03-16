@@ -1,7 +1,7 @@
 package dev.farhan.catalog.domain.model;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 public class Order {
@@ -9,9 +9,9 @@ public class Order {
     private String id;
     private List<OrderItem> items;
     private BigDecimal totalAmount;
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private Order(String id, List<OrderItem> items, BigDecimal totalAmount, LocalDateTime createdAt) {
+    private Order(String id, List<OrderItem> items, BigDecimal totalAmount, Instant createdAt) {
         this.id = id;
         this.items = items;
         this.totalAmount = totalAmount;
@@ -27,7 +27,7 @@ public class Order {
                 .map(item -> item.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        return new Order(id, List.copyOf(items), total, LocalDateTime.now());
+        return new Order(id, List.copyOf(items), total, Instant.now());
     }
 
     public String getId() {
@@ -42,7 +42,7 @@ public class Order {
         return totalAmount;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 }

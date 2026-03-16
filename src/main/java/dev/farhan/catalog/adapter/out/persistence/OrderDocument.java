@@ -4,7 +4,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Document(collection = "orders")
@@ -14,12 +14,12 @@ public class OrderDocument {
     private String id;
     private List<OrderItemDocument> items;
     private BigDecimal totalAmount;
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     public OrderDocument() {
     }
 
-    public OrderDocument(String id, List<OrderItemDocument> items, BigDecimal totalAmount, LocalDateTime createdAt) {
+    public OrderDocument(String id, List<OrderItemDocument> items, BigDecimal totalAmount, Instant createdAt) {
         this.id = id;
         this.items = items;
         this.totalAmount = totalAmount;
@@ -50,11 +50,11 @@ public class OrderDocument {
         this.totalAmount = totalAmount;
     }
 
-    public LocalDateTime getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }
